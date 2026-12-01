@@ -347,6 +347,7 @@ Cada decisão arquitetural vive em seu próprio documento, um por ADR, em `docs/
 | [0030](adr/0030-neon-na-mesma-regiao-do-render-e-keep-alive.md) | Banco Neon migra para a mesma região do Render (Oregon) e o Render recebe keep-alive em dias úteis (8h às 23h) por um ping sem token que não toca o banco |
 | [0031](adr/0031-imagem-unica-frontend-e-backend.md) | Imagem Docker única (frontend + backend) pelo `Dockerfile` da raiz; arquivos e rotas da SPA públicos por lista explícita |
 | [0032](adr/0032-hospedagem-em-vps-com-docker-compose.md) | Hospedagem em VPS com Docker Compose, Caddy (HTTPS), PostgreSQL 18 local e `GET /api/health` público |
+| [0033](adr/0033-backup-com-pg-dump-e-rclone.md) | Backup diário com `pg_dump`, cópia criptografada no Google Drive via `rclone` e restauração que preserva o banco anterior |
 
 Nova decisão arquitetural → novo arquivo `docs/adr/NNNN-slug.md` (próximo número sequencial) + uma linha nova nesta tabela.
 

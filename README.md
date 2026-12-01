@@ -208,7 +208,9 @@ A tela e a API ficam em `http://localhost:8080`. O [`gestao-de-eventos/Dockerfil
 docker compose -f deploy/compose.yml up -d --build
 ```
 
-Para testar na sua máquina, use `APP_DOMAIN=localhost` (o certificado é local, e o navegador vai avisar). A saúde da aplicação fica em `/api/health`. Ainda não há backup configurado.
+Para testar na sua máquina, use `APP_DOMAIN=localhost` (o certificado é local, e o navegador vai avisar). A saúde da aplicação fica em `/api/health`.
+
+Para preparar o servidor e configurar o backup criptografado ([ADR-0033](docs/adr/0033-backup-com-pg-dump-e-rclone.md)), siga o [runbook da VPS](docs/runbooks/vps-setup.md). O teste dos scripts de backup roda com `bash deploy/backup/test/run-in-docker.sh`.
 
 ## CI/CD e releases
 

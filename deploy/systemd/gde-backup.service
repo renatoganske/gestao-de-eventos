@@ -1,0 +1,13 @@
+# Backup do banco (ADR-0033). Ajuste User e ExecStart se o usuario ou a pasta forem outros.
+[Unit]
+Description=Backup do banco do Gestao de Eventos
+Requires=docker.service
+Wants=network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+# define BACKUP_REMOTE (ver deploy/backup/gde-backup.env.example)
+EnvironmentFile=/etc/gde-backup.env
+ExecStart=/home/deploy/gestao-de-eventos/deploy/backup/backup.sh

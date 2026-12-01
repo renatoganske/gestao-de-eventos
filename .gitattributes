@@ -5,3 +5,6 @@ gestao-de-eventos/mvnw text eol=lf
 
 # Windows batch files keep CRLF.
 gestao-de-eventos/mvnw.cmd text eol=crlf
+
+# Scripts e arquivos usados no servidor Linux (ADR-0032/0033): sempre LF.
+deploy/** text eol=lf
