@@ -131,7 +131,7 @@ erDiagram
 ## Qualidade e processo
 
 - **Testes:** cerca de 200 no backend e 165 no frontend, rodando no CI a cada push/PR, incluindo testes que sobem o contexto Spring contra um Postgres efêmero.
-- **Fluxo:** cada tarefa é um card no Jira (história de usuário, contexto técnico e critérios de aceite), vira uma branch com prefixo semântico, tem testes e passa por PR. Eu reviso e faço o merge de todos.
+- **Fluxo:** cada tarefa é uma [issue no GitHub](https://github.com/renatoganske/gestao-de-eventos/issues) (história de usuário, contexto técnico e critérios de aceite), vira uma branch com prefixo semântico, tem testes e passa por PR. Eu reviso e faço o merge de todos.
 - **Escopo controlado:** nada de escopo novo entra sem proposta e aprovação prévia.
 - **Decisão arquitetural = ADR:** uma decisão por arquivo, com contexto, alternativas e custo aceito.
 - **Uso de IA:** desenvolvo com apoio de agentes de IA (Claude Code). A direção do produto, as decisões e a aprovação de cada PR são minhas.
@@ -186,14 +186,19 @@ Configuração separada por [Spring profiles](https://docs.spring.io/spring-boot
 ## Docker
 
 ```bash
-docker build -t gestao-de-eventos -f gestao-de-eventos/Dockerfile gestao-de-eventos
+# na raiz do repositório: imagem com frontend e backend (ADR-0031)
+docker build -t gestao-de-eventos .
 
 docker run -p 8080:8080 \
   -e DATASOURCE_URL=jdbc:postgresql://<host>:5432/gestaodeeventosdb \
   -e DATASOURCE_USERNAME=<usuario> \
   -e DATASOURCE_PASSWORD=<senha> \
+  -e JWT_SECRET=<secret-com-pelo-menos-32-bytes> \
+  -e ADMIN_PASSWORD=<senha-do-primeiro-boot> \
   gestao-de-eventos
 ```
+
+A tela e a API ficam em `http://localhost:8080`. O [`gestao-de-eventos/Dockerfile`](gestao-de-eventos/Dockerfile) (só backend) é o que o Render usa hoje.
 
 ## CI/CD e releases
 

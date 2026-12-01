@@ -23,6 +23,8 @@ npm run build:backend
 
 Gera o build em `dist/` e copia o conteúdo para `../gestao-de-eventos/src/main/resources/static`. O Spring Boot serve esses arquivos estáticos diretamente — front e API ficam na mesma origem em produção, sem CORS e sem host separado.
 
+O [`Dockerfile`](../Dockerfile) da raiz faz esse build sozinho ([ADR-0031](../docs/adr/0031-imagem-unica-frontend-e-backend.md)). Rota nova no `App.tsx` também precisa entrar em `SpaRoutes` no backend; um teste do backend falha se faltar.
+
 Use `npm run build` sozinho se só quiser gerar `dist/` sem copiar (ex.: inspecionar o build).
 
 ## Estrutura

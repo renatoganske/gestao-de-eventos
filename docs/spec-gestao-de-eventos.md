@@ -345,6 +345,7 @@ Cada decisão arquitetural vive em seu próprio documento, um por ADR, em `docs/
 | [0028](adr/0028-contagem-de-eventos-agregada-no-backend.md) | A contagem de eventos das listas (`eventCount`) vem de uma query `GROUP BY` por tipo, nunca do tamanho das coleções |
 | [0029](adr/0029-consultas-paginadas-enxutas-e-agregadas.md) | Busca de eventos paginada/enxuta com ordenação no servidor, listas de referência sem eventos embutidos e endpoints agregados (dashboard, próximos, `/options`) — mantém o filtro composto, revisa a ADR-0027 |
 | [0030](adr/0030-neon-na-mesma-regiao-do-render-e-keep-alive.md) | Banco Neon migra para a mesma região do Render (Oregon) e o Render recebe keep-alive em dias úteis (8h às 23h) por um ping sem token que não toca o banco |
+| [0031](adr/0031-imagem-unica-frontend-e-backend.md) | Imagem Docker única (frontend + backend) pelo `Dockerfile` da raiz; arquivos e rotas da SPA públicos por lista explícita |
 
 Nova decisão arquitetural → novo arquivo `docs/adr/NNNN-slug.md` (próximo número sequencial) + uma linha nova nesta tabela.
 
@@ -352,7 +353,7 @@ Nova decisão arquitetural → novo arquivo `docs/adr/NNNN-slug.md` (próximo n�
 
 ## 10. Próximos Passos Técnicos
 
-Backlog completo com critérios de aceite, dependências e prioridade vive no Jira (board "Gestão de Eventos", key `GDE`). Resumo:
+Desde 2026-12-01, as tarefas novas, com critérios de aceite, vivem nas [issues do GitHub](https://github.com/renatoganske/gestao-de-eventos/issues). A lista abaixo é o resumo do período no Jira (board "Gestão de Eventos", key `GDE`):
 
 - [x] GDE-1 Corrigir encoding de `application.properties` (concluído 2026-09-22, direto em `develop`) — além do encoding, foi encontrado e corrigido um segundo bloqueador: o `JAVA_HOME` padrão da máquina aponta para JDK 25, que quebra silenciosamente o annotation processing do Lombok 1.18.32 (nenhum `builder()`/getter/setter é gerado). Ver nota em `CLAUDE.md` — build/testes precisam rodar com JDK 21.
 - [x] GDE-2 Testes unitários para `CustomerService` (renomeado de `ClienteService` pela GDE-15)
