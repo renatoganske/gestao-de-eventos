@@ -186,14 +186,19 @@ Configuração separada por [Spring profiles](https://docs.spring.io/spring-boot
 ## Docker
 
 ```bash
-docker build -t gestao-de-eventos -f gestao-de-eventos/Dockerfile gestao-de-eventos
+# na raiz do repositório: imagem com frontend e backend (ADR-0031)
+docker build -t gestao-de-eventos .
 
 docker run -p 8080:8080 \
   -e DATASOURCE_URL=jdbc:postgresql://<host>:5432/gestaodeeventosdb \
   -e DATASOURCE_USERNAME=<usuario> \
   -e DATASOURCE_PASSWORD=<senha> \
+  -e JWT_SECRET=<secret-com-pelo-menos-32-bytes> \
+  -e ADMIN_PASSWORD=<senha-do-primeiro-boot> \
   gestao-de-eventos
 ```
+
+A tela e a API ficam em `http://localhost:8080`. O [`gestao-de-eventos/Dockerfile`](gestao-de-eventos/Dockerfile) (só backend) é o que o Render usa hoje.
 
 ## CI/CD e releases
 
