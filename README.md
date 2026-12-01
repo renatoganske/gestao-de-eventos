@@ -214,8 +214,9 @@ Para preparar o servidor e configurar o backup criptografado ([ADR-0033](docs/ad
 
 ## CI/CD e releases
 
-- **CI** ([ADR-0013](docs/adr/0013-ci-github-actions.md)): GitHub Actions roda `./mvnw clean test` a cada push/PR para `develop` e `main`, com Postgres efêmero.
+- **CI** ([ADR-0013](docs/adr/0013-ci-github-actions.md), [ADR-0034](docs/adr/0034-deploy-automatico-por-release.md)): GitHub Actions roda `./mvnw clean test`, com Postgres efêmero, nos PRs para `develop` e `main` e no push para a `main`, quando mudam o backend, o `App.tsx` ou o próprio workflow.
 - **Releases** ([ADR-0023](docs/adr/0023-release-automatico-release-please.md)): o release-please lê os Conventional Commits da `main`, abre um PR de release que atualiza `pom.xml` e `CHANGELOG.md` e, ao ser mergeado, cria a tag e a GitHub Release.
+- **Deploy** ([ADR-0034](docs/adr/0034-deploy-automatico-por-release.md)): cada release testa, publica a imagem no GHCR e, com `DEPLOY_ENABLED=true`, atualiza a VPS por SSH, com backup antes e volta para a imagem anterior se a nova não subir. A configuração está no [runbook da VPS](docs/runbooks/vps-setup.md). O teste do script roda com `bash deploy/release/test/run-in-docker.sh`.
 
 ## Estrutura do repositório
 
