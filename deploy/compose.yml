@@ -1,0 +1,81 @@
+# Stack de producao da VPS (ADR-0032). O docker-compose.yml da raiz e' so' de desenvolvimento.
+# Uso, a partir da raiz do repositorio, com deploy/.env preenchido (ver deploy/.env.example):
+#   docker compose -f deploy/compose.yml up -d --build
+name: gestao-de-eventos-prod
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gestaodeeventosdb}
+      POSTGRES_USER: ${POSTGRES_USER:-gestao}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD em deploy/.env}
+    volumes:
+      # A partir do PostgreSQL 18 a imagem oficial usa /var/lib/postgresql como volume.
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      # -h 127.0.0.1: no primeiro boot o servidor temporario do initdb so' atende no socket
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # Sem "ports": o banco so' e' acessivel pela rede interna.
+    networks: [data]
+    logging: *logging
+
+  app:
+    image: ${APP_IMAGE:-gestao-de-eventos:local}
+    build:
+      context: ..
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-gestaodeeventosdb}
+      DATASOURCE_USERNAME: ${POSTGRES_USER:-gestao}
+      DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD em deploy/.env}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET em deploy/.env}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      HIBERNATE_STATISTICS: ${HIBERNATE_STATISTICS:-false}
+    # A JVM dimensiona o heap a partir deste limite (ver JAVA_TOOL_OPTIONS no Dockerfile).
+    mem_limit: ${APP_MEMORY_LIMIT:-768m}
+    networks: [data, web]
+    logging: *logging
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?defina APP_DOMAIN em deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificados: nao apagar
+      - caddy_config:/config
+    networks: [web]
+    logging: *logging
+
+networks:
+  data:
+  web:
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:

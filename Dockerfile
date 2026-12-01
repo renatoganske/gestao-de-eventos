@@ -32,8 +32,15 @@ RUN ./mvnw --batch-mode clean package -DskipTests
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
+# processo sem root
+RUN useradd --system --no-create-home --shell /usr/sbin/nologin app
+
 COPY --from=build /build/target/*.jar app.jar
 
 ENV SPRING_PROFILES_ACTIVE=prod
+# heap proporcional ao limite de memoria do container
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
+USER app
 EXPOSE 8080
+HEALTHCHECK --interval=15s --timeout=5s --start-period=90s --retries=5 CMD curl -fsS http://localhost:8080/api/health || exit 1
 ENTRYPOINT ["java", "-jar", "app.jar"]

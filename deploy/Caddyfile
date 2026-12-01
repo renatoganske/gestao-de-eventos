@@ -1,0 +1,6 @@
+# HTTPS automatico para APP_DOMAIN (ADR-0032). O Caddy emite e renova o certificado
+# e redireciona HTTP para HTTPS.
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}

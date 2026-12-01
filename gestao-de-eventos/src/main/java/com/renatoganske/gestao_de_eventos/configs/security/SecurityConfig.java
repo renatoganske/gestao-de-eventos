@@ -54,6 +54,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll();
+                    // Verificacao de saude do deploy (ADR-0032): so' leitura, so' UP/DOWN.
+                    auth.requestMatchers(HttpMethod.GET, "/api/health").permitAll();
+                    auth.requestMatchers(HttpMethod.HEAD, "/api/health").permitAll();
                     // ADR-0017: Swagger UI/api-docs travados em producao (nao vazar a
                     // forma da API sem autenticacao), mas liberados fora de prod --
                     // senao nao da pra sequer abrir a pagina para usar o botao
