@@ -200,6 +200,16 @@ docker run -p 8080:8080 \
 
 A tela e a API ficam em `http://localhost:8080`. O [`gestao-de-eventos/Dockerfile`](gestao-de-eventos/Dockerfile) (só backend) é o que o Render usa hoje.
 
+## Stack de produção (VPS)
+
+[`deploy/compose.yml`](deploy/compose.yml) sobe aplicação, PostgreSQL 18 e Caddy com HTTPS ([ADR-0032](docs/adr/0032-hospedagem-em-vps-com-docker-compose.md)). Copie [`deploy/.env.example`](deploy/.env.example) para `deploy/.env`, preencha e rode na raiz do repositório:
+
+```bash
+docker compose -f deploy/compose.yml up -d --build
+```
+
+Para testar na sua máquina, use `APP_DOMAIN=localhost` (o certificado é local, e o navegador vai avisar). A saúde da aplicação fica em `/api/health`. Ainda não há backup configurado.
+
 ## CI/CD e releases
 
 - **CI** ([ADR-0013](docs/adr/0013-ci-github-actions.md)): GitHub Actions roda `./mvnw clean test` a cada push/PR para `develop` e `main`, com Postgres efêmero.

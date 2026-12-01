@@ -345,6 +345,7 @@ Cada decisão arquitetural vive em seu próprio documento, um por ADR, em `docs/
 | [0028](adr/0028-contagem-de-eventos-agregada-no-backend.md) | A contagem de eventos das listas (`eventCount`) vem de uma query `GROUP BY` por tipo, nunca do tamanho das coleções |
 | [0029](adr/0029-consultas-paginadas-enxutas-e-agregadas.md) | Busca de eventos paginada/enxuta com ordenação no servidor, listas de referência sem eventos embutidos e endpoints agregados (dashboard, próximos, `/options`) — mantém o filtro composto, revisa a ADR-0027 |
 | [0031](adr/0031-imagem-unica-frontend-e-backend.md) | Imagem Docker única (frontend + backend) pelo `Dockerfile` da raiz; arquivos e rotas da SPA públicos por lista explícita |
+| [0032](adr/0032-hospedagem-em-vps-com-docker-compose.md) | Hospedagem em VPS com Docker Compose, Caddy (HTTPS), PostgreSQL 18 local e `GET /api/health` público |
 
 Nova decisão arquitetural → novo arquivo `docs/adr/NNNN-slug.md` (próximo número sequencial) + uma linha nova nesta tabela.
 

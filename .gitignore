@@ -4,3 +4,6 @@
 # Claude Code
 .claude/settings.local.json
 .claude/skills/*/references/memoria.md
+
+# Segredos da stack de producao (ADR-0032)
+deploy/.env
