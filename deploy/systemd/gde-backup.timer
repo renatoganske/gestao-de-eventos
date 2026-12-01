@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup diario do banco do Gestao de Eventos
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 America/Sao_Paulo
+# se o servidor estiver desligado no horario, roda quando voltar
+Persistent=true
+
+[Install]
+WantedBy=timers.target
