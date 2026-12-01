@@ -131,7 +131,7 @@ erDiagram
 ## Qualidade e processo
 
 - **Testes:** cerca de 200 no backend e 165 no frontend, rodando no CI a cada push/PR, incluindo testes que sobem o contexto Spring contra um Postgres efêmero.
-- **Fluxo:** cada tarefa é um card no Jira (história de usuário, contexto técnico e critérios de aceite), vira uma branch com prefixo semântico, tem testes e passa por PR. Eu reviso e faço o merge de todos.
+- **Fluxo:** cada tarefa é uma [issue no GitHub](https://github.com/renatoganske/gestao-de-eventos/issues) (história de usuário, contexto técnico e critérios de aceite), vira uma branch com prefixo semântico, tem testes e passa por PR. Eu reviso e faço o merge de todos.
 - **Escopo controlado:** nada de escopo novo entra sem proposta e aprovação prévia.
 - **Decisão arquitetural = ADR:** uma decisão por arquivo, com contexto, alternativas e custo aceito.
 - **Uso de IA:** desenvolvo com apoio de agentes de IA (Claude Code). A direção do produto, as decisões e a aprovação de cada PR são minhas.

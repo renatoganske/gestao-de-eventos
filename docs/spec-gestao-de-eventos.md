@@ -352,7 +352,7 @@ Nova decisão arquitetural → novo arquivo `docs/adr/NNNN-slug.md` (próximo n�
 
 ## 10. Próximos Passos Técnicos
 
-Backlog completo com critérios de aceite, dependências e prioridade vive no Jira (board "Gestão de Eventos", key `GDE`). Resumo:
+Desde 2026-12-01, as tarefas novas, com critérios de aceite, vivem nas [issues do GitHub](https://github.com/renatoganske/gestao-de-eventos/issues). A lista abaixo é o resumo do período no Jira (board "Gestão de Eventos", key `GDE`):
 
 - [x] GDE-1 Corrigir encoding de `application.properties` (concluído 2026-09-22, direto em `develop`) — além do encoding, foi encontrado e corrigido um segundo bloqueador: o `JAVA_HOME` padrão da máquina aponta para JDK 25, que quebra silenciosamente o annotation processing do Lombok 1.18.32 (nenhum `builder()`/getter/setter é gerado). Ver nota em `CLAUDE.md` — build/testes precisam rodar com JDK 21.
 - [x] GDE-2 Testes unitários para `CustomerService` (renomeado de `ClienteService` pela GDE-15)
