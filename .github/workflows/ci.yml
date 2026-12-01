@@ -1,10 +1,35 @@
 name: CI
 
+# ADR-0013 e ADR-0034. A develop so' e' testada nos PRs; o push nela nao repete os testes.
+# Os filtros de caminho cobrem o que os testes do backend leem, inclusive o App.tsx
+# (SpaDeliveryIntegrationTest compara as rotas dele com as liberadas no backend).
+# Atencao: nao ha' verificacao obrigatoria nos PRs. Se este job virar obrigatorio, um PR
+# fora destes caminhos ficaria travado esperando um check que nunca roda.
 on:
   push:
-    branches: [develop, main]
+    branches: [main]
+    paths:
+      - "gestao-de-eventos/**"
+      - "frontend/src/App.tsx"
+      - ".github/workflows/ci.yml"
   pull_request:
     branches: [develop, main]
+    # manter igual a' lista do push
+    paths:
+      - "gestao-de-eventos/**"
+      - "frontend/src/App.tsx"
+      - ".github/workflows/ci.yml"
+  # chamado pelo release-please.yml antes de gerar a imagem (sem filtro de caminho)
+  workflow_call:
+
+permissions:
+  contents: read
+
+# cancela a execucao antiga da mesma branch. "github.workflow" separa esta execucao da
+# chamada pelo workflow de release, que roda no mesmo ref.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   backend-test:
