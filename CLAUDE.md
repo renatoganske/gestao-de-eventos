@@ -48,9 +48,9 @@ Run from `frontend/` (React + TypeScript + Vite SPA, ADR-0012 — see `frontend/
 
 ## Development workflow
 
-Task tracking lives on Jira, board **"Gestão de Eventos"** (key `GDE`). An `atlassian` MCP server is connected (site `renatoganskejr.atlassian.net`) — create/edit/transition cards directly via the `mcp__atlassian__*` tools rather than drafting them as text. Issue type is `Tarefa`; every card needs a user story ("Como… quero… para que…"), technical context, and an acceptance-criteria checklist — not a terse technical description.
+Task tracking lives on **GitHub Issues** in this repository (decided 2026-12-01; it replaces the Jira board "Gestão de Eventos", whose `GDE-N` references remain in older code, docs and commits). Create and edit issues with the `gh` CLI. Every issue needs a user story ("Como… quero… para que…"), technical context, and an acceptance-criteria checklist — not a terse technical description. **The repository is public, and so are its issues:** never put server addresses, credentials, pending security work or customer data in them. Reference the issue number in the PR description; PRs into `develop` don't close issues automatically, because GitHub only does that on merges into the default branch (`main`).
 
-For every task pulled from the board:
+For every task pulled from the issue list:
 
 1. **Branch from `develop`** using a semantic prefix matching the change type: `feat/`, `fix/`, `chore/`, `refactor/`, `test/`, `docs/` (e.g. `feat/event-crud`, `fix/application-properties-encoding`). This now applies to `frontend/` work too — decided 2026-09-25, once the backend merged to `main`: the `frontend` integration branch (used 2026-09-24–2026-09-25 to isolate the early bootstrap, GDE-20/PR #24) is retired once its batch merge into `develop` lands; new frontend branches target `develop` directly like everything else.
 2. **Write unit tests** covering the change — no task is done without tests.
