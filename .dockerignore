@@ -1,0 +1,14 @@
+# Contexto do Dockerfile da raiz: ignora tudo e libera so' o que o build copia,
+# para .env, node_modules e builds locais nunca entrarem na imagem.
+*
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/.env*
+!gestao-de-eventos/mvnw
+!gestao-de-eventos/.mvn
+!gestao-de-eventos/pom.xml
+!gestao-de-eventos/src
+# build:backend local copia a SPA para ca'; a imagem usa o build do proprio estagio
+gestao-de-eventos/src/main/resources/static
+**/.env

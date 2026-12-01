@@ -1,6 +1,7 @@
 package com.renatoganske.gestao_de_eventos.configs.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.renatoganske.gestao_de_eventos.configs.web.SpaRoutes;
 import com.renatoganske.gestao_de_eventos.dtos.ApiErrorDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -60,6 +61,12 @@ public class SecurityConfig {
                     if (environment.matchesProfiles("!prod")) {
                         auth.requestMatchers(SWAGGER_PATHS).permitAll();
                     }
+                    // ADR-0031: a tela (arquivos e rotas da SPA) e' publica, so' para
+                    // leitura; os dados continuam atras de /api/**, autenticado.
+                    auth.requestMatchers(HttpMethod.GET, SpaRoutes.FILES).permitAll();
+                    auth.requestMatchers(HttpMethod.GET, SpaRoutes.PAGES).permitAll();
+                    auth.requestMatchers(HttpMethod.HEAD, SpaRoutes.FILES).permitAll();
+                    auth.requestMatchers(HttpMethod.HEAD, SpaRoutes.PAGES).permitAll();
                     auth.anyRequest().authenticated();
                 })
                 .exceptionHandling(exception -> exception.authenticationEntryPoint((request, response, authException) -> {
