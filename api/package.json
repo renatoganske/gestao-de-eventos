@@ -1,0 +1,21 @@
+{
+  "name": "gestao-de-eventos-api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:seed:local": "node scripts/generate-seed.mjs && wrangler d1 execute DB --local --file=.seed/seed.sql",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "hono": "4.13.23"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261207.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.171.1"
+  }
+}
