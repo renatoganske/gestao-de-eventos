@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Prova de conceito (etapa 0). Nome proprio, para nao se confundir com o app definitivo.
+  "name": "gestao-de-eventos-poc",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-23",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gestao-de-eventos-poc",
+      // Criado com `wrangler d1 create gestao-de-eventos-poc --location=enam`.
+      "database_id": "50c6e59e-417f-419a-b1a7-592e8d766900",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
