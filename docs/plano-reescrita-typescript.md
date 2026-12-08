@@ -86,7 +86,7 @@ Nenhum destes PRs afeta a produção: o Render só constrói a pasta Java.
 | # | Entrega | Pronto quando |
 |---|---|---|
 | 0 | Prova de conceito: Worker e D1 publicados com dados sintéticos no volume da produção | Medidos: CPU do login bcrypt, linhas lidas pela busca, latência do Brasil; ordenação de nomes com acento conferida; plano Free ou Paid decidido |
-| 1 | Base: `api/`, schema D1, erros, JWT, login com bloqueio, `/api/health`, CI, ADR-0035 | Login funciona local e no CI |
+| 1 | Base: `api/`, schema D1, erros, JWT, login com bloqueio, `/api/health`, CI, ADR-0034 | Login funciona local e no CI |
 | 2 | Tipos de evento, tipos de profissional, especialidades | CRUD e testes |
 | 3 | Clientes, locais, HDs (inclui `/options` e `/near-capacity`) | CRUD, contagens e testes |
 | 4 | Profissionais e busca por tipo/especialidade | CRUD e testes |
@@ -125,7 +125,7 @@ Aprovar o plano aprova estas escolhas. Mude o que quiser.
 2. **Endereço inicial `*.workers.dev`**, domínio depois.
 3. **Documentação OpenAPI só no ambiente local**, como hoje.
 4. **Trabalho da VPS:** fechar o PR #120 e as issues #115 a #117; os arquivos saem na etapa 10.
-5. **ADRs:** a ADR-0035 registra a reescrita e o D1 e substitui as ADRs de Flyway (0006), Dockerfile (0015), Spring Security (0017), imagem única (0031) e VPS (0032 a 0034), além da 0030 (Neon).
+5. **ADRs:** a [ADR-0034](adr/0034-backend-typescript-em-workers-com-d1.md) registra a reescrita e o D1 e substitui as ADRs de Flyway (0006), Dockerfile (0015), Spring Security (0017), imagem única (0031), VPS e backup (0032 e 0033), além da 0030 (Neon). O número 0034 era o previsto para o deploy da VPS (PR #120), que foi fechado sem merge.
 
 ## Riscos
 

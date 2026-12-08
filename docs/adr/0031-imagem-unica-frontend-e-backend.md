@@ -1,7 +1,7 @@
 # ADR-0031: Imagem única com frontend e backend, e rotas públicas da SPA em lista explícita
 
 **Data:** 2026-12-01
-**Status:** Aceito (executa a [ADR-0012](0012-stack-frontend-react-ts-vite.md) no deploy; complementa a [ADR-0015](0015-dockerfile-backend.md) e a [ADR-0017](0017-autenticacao-spring-security-jwt.md))
+**Status:** Aceito (executa a [ADR-0012](0012-stack-frontend-react-ts-vite.md) no deploy; complementa a [ADR-0015](0015-dockerfile-backend.md) e a [ADR-0017](0017-autenticacao-spring-security-jwt.md)); será substituída pela [ADR-0034](0034-backend-typescript-em-workers-com-d1.md) na virada
 
 ## Contexto
 

@@ -348,6 +348,7 @@ Cada decisão arquitetural vive em seu próprio documento, um por ADR, em `docs/
 | [0031](adr/0031-imagem-unica-frontend-e-backend.md) | Imagem Docker única (frontend + backend) pelo `Dockerfile` da raiz; arquivos e rotas da SPA públicos por lista explícita |
 | [0032](adr/0032-hospedagem-em-vps-com-docker-compose.md) | Hospedagem em VPS com Docker Compose, Caddy (HTTPS), PostgreSQL 18 local e `GET /api/health` público |
 | [0033](adr/0033-backup-com-pg-dump-e-rclone.md) | Backup diário com `pg_dump`, cópia criptografada no Google Drive via `rclone` e restauração que preserva o banco anterior |
+| [0034](adr/0034-backend-typescript-em-workers-com-d1.md) | Backend reescrito em TypeScript (Hono) nos Cloudflare Workers, banco D1 e virada única; substitui na virada as ADRs 0006, 0015, 0017, 0030 e 0031, e de imediato a 0032 e a 0033 (sem VPS) |
 
 Nova decisão arquitetural → novo arquivo `docs/adr/NNNN-slug.md` (próximo número sequencial) + uma linha nova nesta tabela.
 

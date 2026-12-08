@@ -1,7 +1,7 @@
 # ADR-0033: Backup diário com pg_dump e cópia criptografada no Google Drive via rclone
 
 **Data:** 2026-12-01
-**Status:** Aceito
+**Status:** Substituída pela [ADR-0034](0034-backend-typescript-em-workers-com-d1.md): sem VPS, este backup nunca foi adotado
 
 ## Contexto
 
