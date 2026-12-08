@@ -37,7 +37,7 @@ A busca mais cara leu cerca de 7 mil linhas. O limite grátis é de 5 milhões p
 
 Conferir a senha com bcrypt custo 10, o mesmo dos hashes que existem hoje, gastou de 80 a 150 ms de CPU. O limite do plano Free é de 10 ms por requisição. Mesmo assim, as 8 tentativas terminaram com `ok`.
 
-**Não sei se a conta já está no plano Paid.** Ela tem outros Workers (`studio-hub-*`, `gestao-financeira`). Se estiver no Paid, o problema não existe. Se estiver no Free, a Cloudflare tolera excessos esporádicos, mas um login 10 vezes acima do limite não é algo para contar como garantido. Nesse caso, a saída é o plano Paid (US$ 5/mês). Trocar o bcrypt por outro algoritmo não resolve: todo hash de senha seguro é lento de propósito.
+**Resolvido:** o Renato confirmou em 2026-12-08 que a conta já está no plano Workers Paid, cujo limite de CPU por requisição é bem maior. O login com bcrypt custo 10 fica como está. Trocar o bcrypt por outro algoritmo não resolveria de qualquer forma: todo hash de senha seguro é lento de propósito.
 
 ### 3. Latência: boa, mas o banco fica longe
 
@@ -63,7 +63,7 @@ No Postgres o resultado depende da colação do banco do Neon, que não consigo 
 
 ## Decisões que dependem de você
 
-1. **Plano da conta:** Free ou Paid? Se for Free, passar para o Paid por causa do login?
+1. ~~**Plano da conta:** Free ou Paid?~~ Resolvido: a conta já é Paid.
 2. **Ordenação de nomes acentuados:** proponho ordenar ignorando os acentos ("Álvaro" junto de "Alberto"), com uma segunda coluna normalizada sem acento, só para ordenar. A busca continua igual. Isso pode mudar a ordem de hoje, conforme a colação do Neon.
 
 ## Limpeza
