@@ -54,6 +54,8 @@ Continuam valendo: chaves estrangeiras (o D1 as aplica por padrão), nomes únic
 
 **Acentos.** No SQLite, `lower()` e `LIKE` só tratam letras sem acento, então "JOÃO" não acharia "joão". Para manter a busca de hoje, cada nome pesquisado ou ordenado ganha uma coluna normalizada, preenchida pela API ao gravar: nome do cliente, código do evento, e nomes de local, tipo e HD. A comparação continua a mesma: maiúsculas e minúsculas são iguais, mas "joao" não acha "joão".
 
+**Ordenação sem acento** (decidido em 2026-12-08, depois da etapa 0). Esses mesmos nomes ganham uma segunda coluna, `*_sort`, em minúsculas e sem acento, usada só no `order by`. Assim, "Álvaro" fica junto de "Alberto", e não depois do "z". A busca continua usando a coluna `*_norm`.
+
 ## Transações
 
 O D1 não tem transação aberta durante a requisição, só lotes de comandos que rodam juntos ou falham juntos. Criar, editar e excluir evento ficam assim:
@@ -131,7 +133,7 @@ Aprovar o plano aprova estas escolhas. Mude o que quiser.
 |---|---|
 | bcrypt passar do limite de CPU do plano Free (10 ms) | Medido na etapa 0; saída: plano Paid |
 | Busca de eventos estourar as leituras do plano Free | Índices; medido na etapa 0 e com os dados reais na etapa 7 |
-| Ordem de nomes com acento diferente da atual | Conferido na etapa 0; se incomodar, normalizar também os acentos na ordenação |
+| Ordem de nomes com acento diferente da atual | Conferido na etapa 0; decidido ordenar ignorando acentos (colunas `*_sort`) |
 | Regressão na busca de eventos | Portar os testes atuais e comparar contratos |
 | Erro na cópia dos dados | Script testado várias vezes; contagens conferidas; Neon intacto |
 | Volta depois da virada perder o que foi gravado no D1 | Anotar os cadastros dos primeiros dias; Render e Neon ficam no ar |

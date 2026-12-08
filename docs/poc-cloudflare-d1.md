@@ -64,7 +64,7 @@ No Postgres o resultado depende da colação do banco do Neon, que não consigo 
 ## Decisões que dependem de você
 
 1. ~~**Plano da conta:** Free ou Paid?~~ Resolvido: a conta já é Paid.
-2. **Ordenação de nomes acentuados:** proponho ordenar ignorando os acentos ("Álvaro" junto de "Alberto"), com uma segunda coluna normalizada sem acento, só para ordenar. A busca continua igual. Isso pode mudar a ordem de hoje, conforme a colação do Neon.
+2. ~~**Ordenação de nomes acentuados**~~ Resolvido em 2026-12-08: ordenar ignorando acentos. As colunas `*_sort` entram no schema na etapa 1. Proposta original: ordenar ignorando os acentos ("Álvaro" junto de "Alberto"), com uma segunda coluna normalizada sem acento, só para ordenar. A busca continua igual. Isso pode mudar a ordem de hoje, conforme a colação do Neon.
 
 ## Limpeza
 
