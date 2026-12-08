@@ -1,7 +1,7 @@
 # ADR-0006: Adotar Flyway para migrations
 
 **Data:** 2026-09-22
-**Status:** Aceito
+**Status:** Aceito; será substituída pela [ADR-0034](0034-backend-typescript-em-workers-com-d1.md) na virada
 
 ## Contexto
 

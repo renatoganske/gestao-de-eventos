@@ -1,7 +1,7 @@
 # ADR-0015: Containerização do backend via Dockerfile multi-stage
 
 **Data:** 2026-09-23
-**Status:** Aceito
+**Status:** Aceito; será substituída pela [ADR-0034](0034-backend-typescript-em-workers-com-d1.md) na virada
 
 ## Contexto
 

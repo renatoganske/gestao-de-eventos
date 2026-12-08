@@ -1,7 +1,7 @@
 # ADR-0017: Autenticação via Spring Security + JWT, usuário único, sem self-service de reset de senha
 
 **Data:** 2026-09-24
-**Status:** Aceito
+**Status:** Aceito; será substituída pela [ADR-0034](0034-backend-typescript-em-workers-com-d1.md) na virada
 
 ## Contexto
 

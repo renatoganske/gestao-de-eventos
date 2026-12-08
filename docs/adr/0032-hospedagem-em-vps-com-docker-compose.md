@@ -1,7 +1,7 @@
 # ADR-0032: Hospedagem em VPS com Docker Compose, Caddy e PostgreSQL 18
 
 **Data:** 2026-12-01
-**Status:** Aceito (passa a valer na virada; até lá a produção continua no Render com o banco no Neon)
+**Status:** Substituída pela [ADR-0034](0034-backend-typescript-em-workers-com-d1.md): sem VPS, a hospedagem é só a Cloudflare (nunca entrou em produção)
 
 ## Contexto
 

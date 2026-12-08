@@ -48,3 +48,32 @@ jobs:
         env:
           # dev is the default profile and logs Hibernate session metrics (GDE-52); they only bury failures here
           HIBERNATE_STATISTICS: "false"
+
+  # Nova API em Cloudflare Workers (ADR-0034). Roda no runtime dos Workers via Miniflare,
+  # com D1 e Durable Objects locais; nao precisa de conta nem de token da Cloudflare.
+  api-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test

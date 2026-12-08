@@ -10,7 +10,10 @@
 --
 -- Colunas *_norm: o lower() e o LIKE do SQLite so tratam letras sem acento ("JOAO" acha
 -- "joao", mas "JOÃO" nao acha "joão"). A API grava aqui o valor em minusculas (Unicode),
--- e a busca e a ordenacao usam esta coluna, mantendo o comportamento do Postgres.
+-- e a busca usa esta coluna, mantendo o comportamento do Postgres.
+--
+-- Colunas *_sort: o mesmo valor, tambem sem acento, usado so para ordenar ("Álvaro" fica
+-- junto de "Alberto", e nao depois do "z"; decidido em 2026-12-08). A API preenche as duas.
 --
 -- O D1 aplica as chaves estrangeiras por padrao: excluir um registro em uso falha, e a
 -- API traduz isso para 409, como hoje.
@@ -19,6 +22,7 @@ create table tb_event_type (
     id text not null primary key,
     name text not null,
     name_norm text not null,
+    name_sort text not null,
     has_wedding_fields integer not null default 0,
     constraint uk_event_type_name unique (name)
 );
@@ -39,6 +43,7 @@ create table tb_customer (
     id text not null primary key,
     name text not null,
     name_norm text not null,
+    name_sort text not null,
     contact text,
     address text,
     notes text
@@ -48,6 +53,7 @@ create table tb_hd (
     id text not null primary key,
     name text not null,
     name_norm text not null,
+    name_sort text not null,
     capacity_gb integer,
     real_capacity_gb integer,
     used_space_gb integer,
@@ -61,6 +67,7 @@ create table tb_event_venue (
     id text not null primary key,
     name text not null,
     name_norm text not null,
+    name_sort text not null,
     address text,
     city text,
     state text,
@@ -85,6 +92,7 @@ create table tb_event (
     id text not null primary key,
     event_code text,
     event_code_norm text,
+    event_code_sort text,
     event_type_id text references tb_event_type (id),
     name text not null,
     event_date text,

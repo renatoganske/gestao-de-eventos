@@ -32,6 +32,13 @@ Run from `frontend/` (React + TypeScript + Vite SPA, ADR-0012 — see `frontend/
 
 **Always pass `--legacy-peer-deps` to `npm install`/`npm ci` in `frontend/`.** This machine's npm (9.7.1) has an arborist bug (`Cannot read properties of null (reading 'edgesOut')`) triggered by Vitest's optional peer dependencies (`msw`, `@vitest/ui`, browser providers) — both `npm install` and `npm ci` fail without the flag. `frontend/package-lock.json` was generated with it, so `npm ci` also needs it to install cleanly from the lockfile (otherwise it reports lockfile entries as "missing").
 
+Run from `api/` — the TypeScript rewrite of the backend for Cloudflare Workers + D1 (ADR-0034, plan and step status in `docs/plano-reescrita-typescript.md`). It is built step by step alongside the Java backend, which stays in production until the cutover; **a fix to the Java API before the cutover must be repeated here**. The same `--legacy-peer-deps` rule applies (Vitest's `vite` peer is pinned as an explicit dev dependency for this reason).
+
+- Install: `npm install --legacy-peer-deps`
+- Run tests: `npm test` (Vitest inside the Workers runtime via `@cloudflare/vitest-plugin`, local D1 and Durable Objects, no Cloudflare account needed); typecheck: `npm run typecheck`. Both run in the `api-test` CI job.
+- Dev server: copy `.dev.vars.example` to `.dev.vars`, run `npm run db:migrate:local`, create a login with `$env:NEW_USER_PASSWORD = '...'; npm run user:create -- <username>` (password only inline, never in a file; the same command resets an existing user's password), then `npm run dev`.
+- Schema: `api/migrations/*.sql`, applied by `wrangler d1 migrations apply`. Searchable names have a lower-case `*_norm` column (search) and an unaccented `*_sort` column (ordering), both filled by the API, because SQLite's `lower()`/`LIKE` don't handle accents. D1 has no interactive transactions: multi-table writes go in one `batch()`.
+
 ## Architecture
 
 **Controller split into interface + impl.** Each REST resource has an `I<Name>Controller` interface in `controllers/` carrying `@RequestMapping`, `@Validated`, and all Swagger/OpenAPI annotations (`@Tag`, `@Operation`), and a `@Component` implementation in `controllers/impl/` that implements the interface and only delegates to a service. When adding a new endpoint, add the route + Swagger docs on the interface method, and the actual logic call in the impl class.

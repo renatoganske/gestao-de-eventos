@@ -1,17 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Prova de conceito (etapa 0). Nome proprio, para nao se confundir com o app definitivo.
-  "name": "gestao-de-eventos-poc",
+  "name": "gestao-de-eventos",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-23",
   "observability": { "enabled": true },
+  // Sem "placement": medido na etapa 0, nao melhora o tempo visto do Brasil (docs/poc-cloudflare-d1.md).
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "gestao-de-eventos-poc",
-      // Criado com `wrangler d1 create gestao-de-eventos-poc --location=enam`.
-      "database_id": "50c6e59e-417f-419a-b1a7-592e8d766900",
+      "database_name": "gestao-de-eventos",
+      // Banco de producao ainda nao existe: e criado na etapa 8, com
+      // `wrangler d1 create gestao-de-eventos --location=enam`, e o id real entra aqui.
+      // Ate la, este id so serve para o banco local (`--local`) e os testes.
+      "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "LOGIN_ATTEMPTS", "class_name": "LoginAttempts" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LoginAttempts"] }]
+  // JWT_SECRET e segredo: localmente em .dev.vars (ver .dev.vars.example); em producao,
+  // `wrangler secret put JWT_SECRET`.
 }

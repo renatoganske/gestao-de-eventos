@@ -1,7 +1,7 @@
 # ADR-0030: Banco Neon na mesma região do Render (Oregon) e keep-alive em dias úteis (8h às 23h)
 
 **Data:** 2026-11-14
-**Status:** Aceito (complementa a [ADR-0029](0029-consultas-paginadas-enxutas-e-agregadas.md), que apontava a infraestrutura como o próximo suspeito)
+**Status:** Aceito (complementa a [ADR-0029](0029-consultas-paginadas-enxutas-e-agregadas.md), que apontava a infraestrutura como o próximo suspeito); será substituída pela [ADR-0034](0034-backend-typescript-em-workers-com-d1.md) na virada
 
 ## Contexto
 
