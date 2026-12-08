@@ -6,7 +6,7 @@
 
 - `api/`: Worker com Hono e rotas de medição em `/poc/*`. Não é a API: a etapa 1 recomeça a partir daqui.
 - `api/migrations/0001_baseline.sql`: o schema D1 definitivo, convertido das migrations Flyway V1 a V8. Ele segue para a etapa 1.
-- Banco D1 `gestao-de-eventos-poc` (localização `enam`) e Worker `gestao-de-eventos-poc`, publicados na conta Cloudflare, em `https://gestao-de-eventos-poc.renatoganske-jr.workers.dev`.
+- Banco D1 `gestao-de-eventos-poc` (localização `enam`) e Worker `gestao-de-eventos-poc`, publicados na conta Cloudflare, no subdomínio `workers.dev` da conta.
 - **Dados sintéticos** no volume da produção: 582 eventos, 432 clientes, 80 locais, 60 profissionais, 6 HDs e nomes com acento. Não foram usados dados reais, porque as rotas de medição são públicas.
 
 Para refazer localmente, sem Docker:
@@ -31,7 +31,7 @@ Medidos na Cloudflare, com chamadas feitas do Brasil. A CPU e o tempo interno v�
 
 ### 1. Leituras do plano Free: cabe
 
-A busca mais cara leu cerca de 7 mil linhas. O limite grátis é de 5 milhões por dia, o que dá mais de 700 buscas desse tipo por dia antes de chegar a ele. A cópia dos dados gravou 13 mil linhas, contando os índices; o limite é de 100 mil por dia.
+A busca mais cara leu cerca de 7 mil linhas. O limite grátis é de 5 milhões por dia, o que dá mais de 700 buscas desse tipo por dia antes de chegar a ele. A carga dos dados sintéticos gravou 13 mil linhas, contando os índices; o limite é de 100 mil por dia.
 
 ### 2. Login: passa do limite de CPU do plano Free
 

@@ -85,7 +85,7 @@ Nenhum destes PRs afeta a produção: o Render só constrói a pasta Java.
 
 | # | Entrega | Pronto quando |
 |---|---|---|
-| 0 | Prova de conceito: Worker e D1 publicados com uma cópia dos dados | Medidos: CPU do login bcrypt, linhas lidas pela busca, latência do Brasil; ordenação de nomes com acento conferida; plano Free ou Paid decidido |
+| 0 | Prova de conceito: Worker e D1 publicados com dados sintéticos no volume da produção | Medidos: CPU do login bcrypt, linhas lidas pela busca, latência do Brasil; ordenação de nomes com acento conferida; plano Free ou Paid decidido |
 | 1 | Base: `api/`, schema D1, erros, JWT, login com bloqueio, `/api/health`, CI, ADR-0035 | Login funciona local e no CI |
 | 2 | Tipos de evento, tipos de profissional, especialidades | CRUD e testes |
 | 3 | Clientes, locais, HDs (inclui `/options` e `/near-capacity`) | CRUD, contagens e testes |
