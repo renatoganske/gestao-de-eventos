@@ -4,6 +4,8 @@ import { authRoutes } from './auth/routes'
 import type { AppEnv } from './env'
 import { handleError, handleNotFound } from './errors'
 import { healthRoutes } from './health'
+import { eventTypeRoutes } from './routes/event-types'
+import { professionalTypeRoutes, specialtyTagRoutes } from './routes/named-resource'
 
 /** Rotas abertas; todo o resto em /api exige token (como o SecurityConfig do Java). */
 const PUBLIC_ROUTES = [
@@ -24,6 +26,9 @@ app.use('/api/*', async (c, next) => {
 
 app.route('/api/auth', authRoutes)
 app.route('/api/health', healthRoutes)
+app.route('/api/event-types', eventTypeRoutes)
+app.route('/api/professional-types', professionalTypeRoutes)
+app.route('/api/specialty-tags', specialtyTagRoutes)
 
 app.onError(handleError)
 app.notFound(handleNotFound)
