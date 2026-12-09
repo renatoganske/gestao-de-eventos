@@ -47,10 +47,16 @@ describe('protected routes', () => {
     expect((await call('/api/customers', withToken(token))).status).toBe(401)
   })
 
-  it('let a valid token through (404 only because the route does not exist yet)', async () => {
+  it('let a valid token through', async () => {
     const token = await createToken('admin', env.JWT_SECRET)
 
-    const response = await call('/api/customers', withToken(token))
+    expect((await call('/api/customers', withToken(token))).status).toBe(200)
+  })
+
+  it('answer 404 with the API body for an unknown route, after the token check', async () => {
+    const token = await createToken('admin', env.JWT_SECRET)
+
+    const response = await call('/api/does-not-exist', withToken(token))
 
     expect(response.status).toBe(404)
     expect(await response.json()).toEqual({ status: 404, message: 'Not found' })
