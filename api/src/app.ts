@@ -6,6 +6,7 @@ import { handleError, handleNotFound } from './errors'
 import { healthRoutes } from './health'
 import { customerRoutes, eventVenueRoutes, hdRoutes } from './routes/catalogs'
 import { eventTypeRoutes } from './routes/event-types'
+import { professionalRoutes } from './routes/professionals'
 import { professionalTypeRoutes, specialtyTagRoutes } from './routes/named-resource'
 
 /** Rotas abertas; todo o resto em /api exige token (como o SecurityConfig do Java). */
@@ -33,6 +34,7 @@ app.route('/api/specialty-tags', specialtyTagRoutes)
 app.route('/api/customers', customerRoutes)
 app.route('/api/event-venues', eventVenueRoutes)
 app.route('/api/hds', hdRoutes)
+app.route('/api/professionals', professionalRoutes)
 
 app.onError(handleError)
 app.notFound(handleNotFound)

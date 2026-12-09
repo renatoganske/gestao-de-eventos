@@ -13,6 +13,33 @@ export function pathId(c: Context): string {
   return id.toLowerCase()
 }
 
+/** Filtro opcional na query string: ausente ou vazio vira `null`; precisa ser UUID. */
+export function queryId(c: Context, name: string): string | null {
+  const value = c.req.query(name)
+  if (value === undefined || value === '') return null
+  if (!UUID_PATTERN.test(value)) throw validationError([[name, 'must be a valid UUID']])
+  return value.toLowerCase()
+}
+
+/** UUID opcional no corpo: ausente ou `null` vira `null`; outro valor precisa ser UUID. */
+export function optionalUuid(body: Record<string, unknown>, field: string): string | null {
+  const value = optionalString(body, field)
+  if (value === null) return null
+  if (!UUID_PATTERN.test(value)) throw malformed()
+  return value.toLowerCase()
+}
+
+/** Lista opcional de UUIDs: ausente ou `null` vira lista vazia. */
+export function uuidList(body: Record<string, unknown>, field: string): string[] {
+  const value = body[field]
+  if (value === undefined || value === null) return []
+  if (!Array.isArray(value)) throw malformed()
+  return value.map((item) => {
+    if (typeof item !== 'string' || !UUID_PATTERN.test(item)) throw malformed()
+    return item.toLowerCase()
+  })
+}
+
 /** Corpo JSON que precisa ser um objeto; outra coisa é corpo malformado, como no Jackson. */
 export async function readObject(c: Context): Promise<Record<string, unknown>> {
   const body = await readJson(c)
