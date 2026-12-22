@@ -59,7 +59,7 @@ export function requiredName(body: Record<string, unknown>): string {
 /** `@NotBlank`: ausente, não texto, vazio ou só espaços. */
 export const isBlank = (value: unknown) => typeof value !== 'string' || value.trim() === ''
 
-const malformed = () => new ApiError(400, 'Malformed JSON request body')
+export const malformed = () => new ApiError(400, 'Malformed JSON request body')
 
 /** Texto opcional: ausente ou `null` vira `null`; outro tipo é corpo malformado. */
 export function optionalString(body: Record<string, unknown>, field: string): string | null {
@@ -77,6 +77,22 @@ export function optionalInteger(body: Record<string, unknown>, field: string): n
   const value = body[field]
   if (value === undefined || value === null) return null
   if (typeof value !== 'number' || !Number.isInteger(value) || value < INT_MIN || value > INT_MAX) throw malformed()
+  return value
+}
+
+/** `Long` opcional do Java: inteiro dentro da faixa segura do JavaScript. */
+export function optionalLong(body: Record<string, unknown>, field: string): number | null {
+  const value = body[field]
+  if (value === undefined || value === null) return null
+  if (typeof value !== 'number' || !Number.isSafeInteger(value)) throw malformed()
+  return value
+}
+
+/** `Double` opcional do Java: qualquer número finito. */
+export function optionalNumber(body: Record<string, unknown>, field: string): number | null {
+  const value = body[field]
+  if (value === undefined || value === null) return null
+  if (typeof value !== 'number' || !Number.isFinite(value)) throw malformed()
   return value
 }
 
