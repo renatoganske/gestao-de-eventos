@@ -25,15 +25,59 @@ export async function readObject(c: Context): Promise<Record<string, unknown>> {
 /** `@NotBlank String name`. Um valor que não é texto também é recusado (o Jackson o converteria). */
 export function requiredName(body: Record<string, unknown>): string {
   const name = body.name
-  if (typeof name !== 'string' || name.trim() === '') throw validationError([['name', 'must not be blank']])
-  return name
+  if (isBlank(name)) throw validationError([['name', 'must not be blank']])
+  return name as string
+}
+
+/** `@NotBlank`: ausente, não texto, vazio ou só espaços. */
+export const isBlank = (value: unknown) => typeof value !== 'string' || value.trim() === ''
+
+const malformed = () => new ApiError(400, 'Malformed JSON request body')
+
+/** Texto opcional: ausente ou `null` vira `null`; outro tipo é corpo malformado. */
+export function optionalString(body: Record<string, unknown>, field: string): string | null {
+  const value = body[field]
+  if (value === undefined || value === null) return null
+  if (typeof value !== 'string') throw malformed()
+  return value
+}
+
+const INT_MIN = -2147483648
+const INT_MAX = 2147483647
+
+/** `Integer` opcional do Java: só inteiros de 32 bits; decimal ou texto é corpo malformado. */
+export function optionalInteger(body: Record<string, unknown>, field: string): number | null {
+  const value = body[field]
+  if (value === undefined || value === null) return null
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < INT_MIN || value > INT_MAX) throw malformed()
+  return value
+}
+
+/** `LocalDate` opcional: texto `AAAA-MM-DD` de uma data que existe. */
+export function optionalDate(body: Record<string, unknown>, field: string): string | null {
+  const value = optionalString(body, field)
+  if (value === null) return null
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+  if (!match) throw malformed()
+  const [year, month, day] = match.slice(1).map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day))
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) throw malformed()
+  return value
+}
+
+/** Enum opcional do Java: o texto precisa ser um dos valores, com as mesmas maiúsculas. */
+export function optionalEnum<T extends string>(body: Record<string, unknown>, field: string, values: readonly T[]): T | null {
+  const value = optionalString(body, field)
+  if (value === null) return null
+  if (!(values as readonly string[]).includes(value)) throw malformed()
+  return value as T
 }
 
 /** Campo `Boolean` opcional: ausente ou `null` vira `undefined`; outro tipo é corpo malformado. */
 export function optionalBoolean(body: Record<string, unknown>, field: string): boolean | undefined {
   const value = body[field]
   if (value === undefined || value === null) return undefined
-  if (typeof value !== 'boolean') throw new ApiError(400, 'Malformed JSON request body')
+  if (typeof value !== 'boolean') throw malformed()
   return value
 }
 
