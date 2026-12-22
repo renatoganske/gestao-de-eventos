@@ -5,6 +5,8 @@ import type { AppEnv } from './env'
 import { handleError, handleNotFound } from './errors'
 import { healthRoutes } from './health'
 import { customerRoutes, eventVenueRoutes, hdRoutes } from './routes/catalogs'
+import { dashboardRoutes } from './routes/dashboard'
+import { eventRoutes } from './routes/events'
 import { eventTypeRoutes } from './routes/event-types'
 import { professionalRoutes } from './routes/professionals'
 import { professionalTypeRoutes, specialtyTagRoutes } from './routes/named-resource'
@@ -35,6 +37,8 @@ app.route('/api/customers', customerRoutes)
 app.route('/api/event-venues', eventVenueRoutes)
 app.route('/api/hds', hdRoutes)
 app.route('/api/professionals', professionalRoutes)
+app.route('/api/events', eventRoutes)
+app.route('/api/dashboard', dashboardRoutes)
 
 app.onError(handleError)
 app.notFound(handleNotFound)
