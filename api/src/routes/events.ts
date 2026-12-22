@@ -18,6 +18,18 @@ import {
   readObject,
   withConflictCheck,
 } from './common'
+import {
+  compareBy,
+  customerDtos,
+  groupBy,
+  SELECT_CUSTOMERS,
+  SELECT_VENUES,
+  typeDto,
+  venueDtos,
+  type CustomerRow,
+  type VenueRow,
+} from './event-links'
+import { registerSearchRoutes } from './event-search'
 
 export const DELIVERY_STATUSES = ['PENDING', 'DELIVERED', 'ARCHIVED'] as const
 
@@ -151,8 +163,6 @@ type EventRow = {
   delivery_status: string | null
   hd_id: string | null
 }
-type VenueRow = { event_id: string; venue_id: string; venue_name: string; role: string | null }
-type CustomerRow = { event_id: string; customer_id: string; customer_name: string; contracting: number }
 type ProfessionalRow = { event_id: string; professional_id: string; professional_name: string; role_in_event: string | null }
 
 const SELECT_EVENTS = `
@@ -162,13 +172,6 @@ const SELECT_EVENTS = `
   from tb_event e
   left join tb_event_type t on t.id = e.event_type_id`
 
-const SELECT_VENUES = `
-  select l.event_id, v.id as venue_id, v.name as venue_name, l.role
-  from tb_event_event_venue l join tb_event_venue v on v.id = l.event_venue_id join tb_event e on e.id = l.event_id`
-
-const SELECT_CUSTOMERS = `
-  select l.event_id, c.id as customer_id, c.name as customer_name, l.contracting
-  from tb_event_customer l join tb_customer c on c.id = l.customer_id join tb_event e on e.id = l.event_id`
 
 const SELECT_PROFESSIONALS = `
   select l.event_id, p.id as professional_id, p.name as professional_name, l.role_in_event
@@ -176,27 +179,13 @@ const SELECT_PROFESSIONALS = `
 
 /** As quatro consultas de leitura, para ir num lote só; `where` usa o alias `e`. */
 function loadStatements(db: D1Database, where: string, binds: unknown[]) {
-  return [SELECT_EVENTS, SELECT_VENUES, SELECT_CUSTOMERS, SELECT_PROFESSIONALS].map((sql) =>
+  const withEvent = (sql: string) => `${sql} join tb_event e on e.id = l.event_id`
+  return [SELECT_EVENTS, withEvent(SELECT_VENUES), withEvent(SELECT_CUSTOMERS), SELECT_PROFESSIONALS].map((sql) =>
     db.prepare(`${sql} ${where}`).bind(...binds),
   )
 }
 
 const bool = (value: number | null) => (value === null ? null : value === 1)
-
-/** Ordem sem acento; empate pelo id, para a ordem não depender do banco. */
-const compareBy =
-  <T>(name: (item: T) => string, id: (item: T) => string) =>
-  (a: T, b: T) => {
-    const [left, right] = [toSortKey(name(a)), toSortKey(name(b))]
-    if (left !== right) return left < right ? -1 : 1
-    return id(a) < id(b) ? -1 : id(a) > id(b) ? 1 : 0
-  }
-
-function groupBy<T extends { event_id: string }>(rows: T[]) {
-  const groups = new Map<string, T[]>()
-  for (const row of rows) groups.set(row.event_id, [...(groups.get(row.event_id) ?? []), row])
-  return groups
-}
 
 function toDtos(results: D1Result<unknown>[]) {
   const [events, venues, customers, professionals] = results.map((result) => result.results)
@@ -207,7 +196,7 @@ function toDtos(results: D1Result<unknown>[]) {
   return (events as EventRow[]).map((row) => ({
     id: row.id,
     eventCode: row.event_code,
-    type: row.type_id === null ? null : { id: row.type_id, name: row.type_name, hasWeddingFields: row.type_has_wedding_fields === 1 },
+    type: typeDto(row),
     name: row.name,
     eventDate: row.event_date,
     daytimeWedding: bool(row.daytime_wedding),
@@ -218,13 +207,8 @@ function toDtos(results: D1Result<unknown>[]) {
     sizeGb: row.size_gb,
     deliveryStatus: row.delivery_status,
     hdId: row.hd_id,
-    venues: (venuesByEvent.get(row.id) ?? [])
-      .sort(compareBy((v) => v.venue_name, (v) => v.venue_id))
-      .map((v) => ({ venueId: v.venue_id, venueName: v.venue_name, role: v.role })),
-    // Contratante primeiro, como no Java; os demais por nome.
-    customers: (customersByEvent.get(row.id) ?? [])
-      .sort((a, b) => b.contracting - a.contracting || compareBy<CustomerRow>((c) => c.customer_name, (c) => c.customer_id)(a, b))
-      .map((c) => ({ customerId: c.customer_id, customerName: c.customer_name, contracting: c.contracting === 1 })),
+    venues: venueDtos(venuesByEvent.get(row.id) ?? []),
+    customers: customerDtos(customersByEvent.get(row.id) ?? []),
     eventProfessionals: (professionalsByEvent.get(row.id) ?? [])
       .sort(compareBy((p) => p.professional_name, (p) => p.professional_id))
       .map((p) => ({
@@ -380,6 +364,9 @@ eventRoutes.get('/', async (c) => {
   )
   return c.json(events)
 })
+
+// Rotas fixas antes de /:id.
+registerSearchRoutes(eventRoutes)
 
 eventRoutes.get('/:id', async (c) => {
   const id = pathId(c)
