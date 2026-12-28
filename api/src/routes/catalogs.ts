@@ -26,7 +26,7 @@ export const HD_STATUSES = ['ACTIVE', 'FULL', 'DEFECTIVE', 'ARCHIVED'] as const
  * HdCapacityPolicy do Java, no banco: espaço usado de pelo menos 90% da capacidade
  * real, ou da nominal quando não há real. Sem espaço usado ou sem capacidade, não entra.
  */
-const NEAR_CAPACITY_SQL = 't.used_space_gb >= coalesce(t.real_capacity_gb, t.capacity_gb) * 0.9'
+export const NEAR_CAPACITY_SQL = 't.used_space_gb >= coalesce(t.real_capacity_gb, t.capacity_gb) * 0.9'
 
 /** HdController, incluindo `/near-capacity`. */
 export const hdRoutes = catalogRoutes({
