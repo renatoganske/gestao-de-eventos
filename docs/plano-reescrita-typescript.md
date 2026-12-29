@@ -97,9 +97,9 @@ Nenhum destes PRs afeta a produção: o Render só constrói a pasta Java.
 | 9 | Virada: roteiro em `docs/runbooks/` | Critérios abaixo |
 | 10 | Limpeza: remover Java, Dockerfiles, `deploy/` e Postgres do compose; release-please para Node; CLAUDE.md e ADRs | Só depois de duas semanas sem problema |
 
-**Script de cópia (etapa 7):** lê o Neon só para leitura, converte os tipos, preenche as colunas normalizadas e gera os `INSERT` para o D1. Ele confere as contagens das 14 tabelas e roda quantas vezes for preciso em bancos de teste antes da virada.
+**Script de cópia (etapa 7):** lê o Neon só para leitura, converte os tipos, preenche as colunas normalizadas e gera os `INSERT` para o D1. Ele confere as contagens das 13 tabelas (o histórico do Flyway não vai) e roda quantas vezes for preciso em bancos de teste antes da virada. Comando: `npm run copy:neon` em `api/`, com a URL do Neon só na linha de comando (`$env:NEON_DATABASE_URL`); `--replace` apaga o que houver no D1, `--remote` grava no D1 de produção.
 
-**Comparação de contrato (etapa 7):** é a principal proteção de uma virada única. Os mesmos endpoints são chamados no Java, sobre o Neon, e no Worker, sobre a cópia em D1, e o script aponta as diferenças.
+**Comparação de contrato (etapa 7):** é a principal proteção de uma virada única. Os mesmos endpoints são chamados no Java, sobre o Neon, e no Worker, sobre a cópia em D1, e o script aponta as diferenças. Comando: `npm run compare:contract` em `api/`, com o Worker local rodando (`npm run dev`) e `JAVA_API_URL`, `COMPARE_USERNAME` e `COMPARE_PASSWORD` só na linha de comando. Só faz GETs; o console mostra contagens e rotas, e o relatório com os detalhes (dados reais) fica em `api/.copy/`, fora do git.
 
 ## Virada e volta
 
