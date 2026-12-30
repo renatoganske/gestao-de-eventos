@@ -38,6 +38,7 @@ Run from `api/` — the TypeScript rewrite of the backend for Cloudflare Workers
 - Run tests: `npm test` (Vitest inside the Workers runtime via `@cloudflare/vitest-plugin`, local D1 and Durable Objects, no Cloudflare account needed); typecheck: `npm run typecheck`. Both run in the `api-test` CI job.
 - Dev server: copy `.dev.vars.example` to `.dev.vars`, run `npm run db:migrate:local`, create a login with `$env:NEW_USER_PASSWORD = '...'; npm run user:create -- <username>` (password only inline, never in a file; the same command resets an existing user's password), then `npm run dev`.
 - Copy and compare (step 7): `npm run copy:neon` copies the Neon data into D1 and checks the counts; `npm run compare:contract` compares GET responses of the Java API and the local Worker. Usage and env vars are at the top of each script in `api/scripts/`; secrets only inline, and the generated files stay in the git-ignored `api/.copy/`.
+- Export: `npm run export:json` reads Neon (read-only) and writes all data except users to `api/.copy/export.json`; the Neon URL only inline.
 - Schema: `api/migrations/*.sql`, applied by `wrangler d1 migrations apply`. Searchable names have a lower-case `*_norm` column (search) and an unaccented `*_sort` column (ordering), both filled by the API, because SQLite's `lower()`/`LIKE` don't handle accents. D1 has no interactive transactions: multi-table writes go in one `batch()`.
 
 ## Architecture

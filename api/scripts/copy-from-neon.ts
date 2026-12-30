@@ -15,8 +15,8 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import pg from 'pg'
-import { buildCopySql, countSql, selectSql, TABLES, type TableRows } from '../tools/neon-to-d1.ts'
+import { buildCopySql, countSql, TABLES } from '../tools/neon-to-d1.ts'
+import { readNeon } from './read-neon.ts'
 
 const args = process.argv.slice(2)
 const remote = args.includes('--remote')
@@ -51,20 +51,7 @@ if (existing > 0 && !replace) {
 }
 
 // 2. Leitura do Neon: uma transação só de leitura, para as 13 tabelas saírem do mesmo instante.
-pg.types.setTypeParser(pg.types.builtins.DATE, (value: string) => value) // date como 'AAAA-MM-DD', sem fuso
-const client = new pg.Client({ connectionString })
-await client.connect()
-const data: TableRows[] = []
-try {
-  await client.query('begin transaction isolation level repeatable read read only')
-  for (const table of TABLES) {
-    const { rows } = await client.query(selectSql(table))
-    data.push({ table, rows })
-  }
-  await client.query('commit')
-} finally {
-  await client.end()
-}
+const data = await readNeon(connectionString, TABLES)
 for (const { table, rows } of data) console.log(`Neon  ${table.name.padEnd(26)} ${rows.length}`)
 
 // 3. Conversão e gravação. O arquivo é apagado mesmo se a gravação falhar.

@@ -8,6 +8,7 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "user:create": "node scripts/create-user.mjs",
     "copy:neon": "node scripts/copy-from-neon.ts",
+    "export:json": "node scripts/export-json.ts",
     "compare:contract": "node scripts/compare-contract.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json"
